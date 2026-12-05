@@ -1,100 +1,78 @@
-import { useState } from 'react'
+import { useState, useEffect } from "react";
 
-export default function App(){
-const [usuario, setUsuario] = useState("");
-const [nome, setNome] = useState("");
-const [email, setEmail] = useState("");
-const [idade, setIdade] = useState("");
+export default function App() {
+  const [mostrar, setMostrar] = useState(false);
 
-const [user, userSet] = useState({
-  nome:"",
-  email:"",
-  idade:""
-})
+  function buscar(formData) {
+    const busca = formData.get("busca");
 
-function cadastrar(event){
-  event.preventDefault();
-  // console.log({nome, email, idade})
-if(idade < 18 ){
-  alert("Menor de idade não pode efetuar o cadastro");
-  return;
-}
-
-
-  userSet({
-    nome: nome,
-    email: email,
-    idade: idade
-  })
-
-}
-
+    alert("Você está procurando por:" + busca);
+  }
 
   return (
     <>
+      <div>
+        <h1>Olá, bem-vindo</h1>
+
+        <form action={buscar}>
+          {/*----------------------------------------------------------------------- */}
+          <label>Procurando algo:</label>
+          <input
+            name="busca"
+            type="text"
+            placeholder="Digite o que está buscando:"
+          />
+
+          <br />
+
+          <br />
+          <br />
+          <button type="submit">Buscar</button>
+          {/*----------------------------------------------------------------------- */}
+        </form>
+
+        <hr />
+        <br />
+
+        <h1>Lista de Compras</h1>
+        <button onClick={() => setMostrar(!mostrar)}>Mostrar / Esconder Lista</button>
+        {mostrar && <ListaCompras />}
+      </div>
+    </>
+  );
+}
+
+function ListaCompras() {
+const [lista, setLista] = useState(['Pagara a conta de luz'])
+
+  useEffect(() => {
+    //...QUANDO O COMPONENTE FOR MONTADO EM TELA VAI CHAMAR ISSO..
+    console.log("Componente lista de compras montado");
+
+
+    return()=> {
+      console.log("Componente lista de compras desmontado")
+    }
+    
+  }, [lista]);
+
+  function adicionarItem(formData){
+    const item = formData.get('item');
+    setLista([...lista, item])
+    console.log("Item adicionado")
+
+  }
+
+  return (
     <div>
-      <button onClick={() => setUsuario("Rafael Morales") }>Acessar</button>
-      <br /><br />
+      <h1>Segue o Sujeito programador no Instagram</h1>
 
-      {usuario && <h1>Olá, seja bem vindo <em>{usuario}</em></h1>}
+      <form action={adicionarItem}>
+        <input name="item" type="text" placeholder="Digite o item da lista" />
 
-      <form onSubmit={cadastrar}>
-
-{/*----------------------------------------------------------------------- */}
-      <label>Nome completo:</label> 
-      <input 
-      value={nome}
-      onChange={(event) => setNome(event.target.value)}
-      type="text"
-      placeholder='Digite nome completo:'/>
-
-      <br />
-
-{/*----------------------------------------------------------------------- */}
-      <label>Email:</label> 
-      <input 
-      value={email}
-      onChange={(event) => setEmail(event.target.value)}
-      type="text"
-      placeholder='Digite email:' />
-
-      <br />
-
-{/*----------------------------------------------------------------------- */}      
-      <label>Idade:</label> 
-      <input
-      value={idade}
-      onChange={(event) => setIdade(event.target.value)}
-      type="text" 
-      placeholder='Digite sua idade:' />
-{/*----------------------------------------------------------------------- */}
-
-      <br /><br />
-      <button type="submit">Cadastrar</button>
-{/*----------------------------------------------------------------------- */}
+        <button type="submit">Adicionar</button>
 
       </form>
-
-<hr />
-
-{user.nome  && (
-<section>
-    <h2>Usuário Cadastrado</h2>
-    <ul>
-      <li><strong>Nome:</strong> {user.nome}</li>
-      <li><strong>E-mail:</strong> {user.email}</li>
-      <li><strong>Idade:</strong> {user.idade} anos</li>
-    </ul>
-  </section>
-)}
-
-  <p>Preencha os campos acima para cadastrar um usuário.</p>
-
-<hr />
-
-
-    
     </div>
-    </>
-  )
+  );
 }
