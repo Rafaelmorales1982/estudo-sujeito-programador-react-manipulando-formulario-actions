@@ -43,23 +43,29 @@ export default function App() {
 }
 
 function ListaCompras() {
-const [lista, setLista] = useState(['Pagara a conta de luz'])
+const [lista, setLista] = useState(['Pagara a conta de luz','Comprar pão','Comprar leite']);
 
   useEffect(() => {
-    //...QUANDO O COMPONENTE FOR MONTADO EM TELA VAI CHAMAR ISSO..
-    console.log("Componente lista de compras montado");
-
-
-    return()=> {
-      console.log("Componente lista de compras desmontado")
+    const lista = localStorage.getItem('lista') 
+    if (lista){
+      setLista(JSON.parse(lista))
     }
+
+    // //...QUANDO O COMPONENTE FOR MONTADO EM TELA VAI CHAMAR ISSO..
+    // console.log("Componente lista de compras montado");
+
+
+    // return()=> {
+    //   console.log("Componente lista de compras desmontado")
+    // }
     
-  }, [lista]);
+  }, [ ]);
 
   function adicionarItem(formData){
     const item = formData.get('item');
     setLista([...lista, item])
-    console.log("Item adicionado")
+    // console.log("Item adicionado")
+    localStorage.setItem('lista-compras', JSON.stringify([...lista, item]))
 
   }
 
@@ -73,6 +79,14 @@ const [lista, setLista] = useState(['Pagara a conta de luz'])
         <button type="submit">Adicionar</button>
 
       </form>
+      <br /><br />
+      <h4>Itens da Lista:</h4>
+      <ul>
+        {lista.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+
     </div>
   );
 }
